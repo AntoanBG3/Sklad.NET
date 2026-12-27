@@ -1,0 +1,28 @@
+# Monthly update PRs, one per ecosystem, each run through CI. Security fixes open a PR as soon as there is an alert.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Skip releases younger than a week, so a bad one is usually pulled before it gets here.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      nuget:
+        patterns: ['*']
+    open-pull-requests-limit: 3
+    ignore:
+      # Stay on .NET 10 (LTS). Moving to a new .NET is its own change.
+      - dependency-name: 'Microsoft.EntityFrameworkCore*'
+        versions: ['>= 11']
